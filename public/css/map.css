@@ -1,0 +1,14 @@
+#map{
+    height: 60vh;
+    width: 650px;
+    border-radius: 10px;
+    margin-bottom: 50px;
+   
+
+}
+
+@media (max-width: 575.98px) {
+    #map{
+        width: 350px;
+    }
+}

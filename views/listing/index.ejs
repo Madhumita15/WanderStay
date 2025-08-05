@@ -1,0 +1,179 @@
+<%- layout("layouts/boilerplate") %>
+
+<body>
+
+
+  <p class="d-block d-md-none">
+            <button class="btn btn-primary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWidthExample" aria-expanded="false" aria-controls="collapseWidthExample">
+                <i class="fa-solid fa-sliders me-2"></i>Explore places by category
+            </button>
+        </p>
+
+        <!-- Mobile Collapsible Section -->
+        <div class="d-block d-md-none">
+            <div class="collapse" id="collapseWidthExample">
+                <div class="card card-body mobile-card">
+                    <div class="filters mobile-filters">
+                        <div class="filter">
+                            <div><a href="/listings/category/trending"><i class="fa-solid fa-fire icon"></i></a></div>
+                            <p>Trending</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/mountain"><i class="fa-solid fa-mountain icon"></i></a></div>
+                            <p>Mountain</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/castles"><i class="fa-solid fa-chess-rook icon"></i></a></div>
+                            <p>Castles</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/amazingPools"><i class="fa-solid fa-person-swimming icon"></i></a></div>
+                            <p>Amazing Pools</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/farms"><i class="fa-solid fa-tractor icon"></i></a></div>
+                            <p>Farms</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/camping"><i class="fa-solid fa-campground icon"></i></a></div>
+                            <p>Camping</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/arctic"><i class="fa-solid fa-snowflake icon"></i></a></div>
+                            <p>Arctic</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/doms"><i class="fa-solid fa-igloo icon"></i></a></div>
+                            <p>Doms</p>
+                        </div>
+                        
+                        <div class="filter">
+                            <div><a href="/listings/category/boats"><i class="fa-solid fa-sailboat icon"></i></a></div>
+                            <p>Boats</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tax-switch mobile-tax-switch">
+                        <div class="form-check form-switch form-check-reverse">
+                            <input class="form-check-input" type="checkbox" id="switchCheckReverseMobile">
+                            <label class="form-check-label" for="switchCheckReverseMobile">Display total after taxes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Filters  -->
+        <div class="filters d-none d-md-flex">
+            <div class="filter">
+                <div><a href="/listings/category/trending"><i class="fa-solid fa-fire icon"></i></a></div>
+                <p>Trending</p>
+            </div>
+            
+            <div class="filter">
+                <div><a href="/listings/category/mountain"><i class="fa-solid fa-mountain icon"></i></a></div>
+                <p>Mountain</p>
+            </div>
+            
+            <div class="filter">
+                <div><a href="/listings/category/castles"><i class="fa-solid fa-chess-rook icon"></i></a></div>
+                <p>Castles</p>
+            </div>
+            
+            <div class="filter">
+                <div><a href="/listings/category/amazingPools"><i class="fa-solid fa-person-swimming icon"></i></a></div>
+                <p>Amazing Pools</p>
+            </div>
+            
+            <div class="filter">
+                <div><a href="/listings/category/farms"><i class="fa-solid fa-tractor icon"></i></a></div>
+                <p>Farms</p>
+            </div>
+            
+            <div class="filter lg">
+                <div><a href="/listings/category/camping"><i class="fa-solid fa-campground icon"></i></a></div>
+                <p>Camping</p>
+            </div>
+            
+            <div class="filter">
+                <div><a href="/listings/category/arctic"><i class="fa-solid fa-snowflake icon"></i></a></div>
+                <p>Arctic</p>
+            </div>
+            
+            <div class="filter lg">
+                <div><a href="/listings/category/doms"><i class="fa-solid fa-igloo icon"></i></a></div>
+                <p>Doms</p>
+            </div>
+            
+            <div class="filter lg">
+                <div><a href="/listings/category/boats"><i class="fa-solid fa-sailboat icon"></i></a></div>
+                <p>Boats</p>
+            </div>
+            
+            <div class="tax-switch">
+                <div class="form-check form-switch form-check-reverse">
+                    <input class="form-check-input" type="checkbox" id="switchCheckReverse">
+                    <label class="form-check-label" for="switchCheckReverse">Display total after taxes</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+
+<div class="container">
+     <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-2 ">
+        <% for(data of listing){ %>
+          <a href="/listings/<%= data._id %>" class="listing-link">
+            <div class="card col listing-card" >
+              <img src="<%= data.image.url %>" class="card-img-top" alt="listing" style="height: 20rem;">
+              <div class="card-img-overlay"></div>
+              <div class="card-body">
+                <p class="card-text">
+                    <b><%= data.title %></b>
+                  <br />
+                  &#x20B9; <%= data.price.toLocaleString("en-IN") %> / night
+                  <i class="tax-info">&nbsp; +18% GST</i>
+                </p>
+              </div>
+            </div>
+          </a>
+            
+    
+        <% } %>
+    </div>
+    </div>
+
+    
+
+</body>
+
+ <script>
+        let formInputs = document.querySelectorAll(".form-check-input");
+        
+        formInputs.forEach(function(formInput) {
+            formInput.addEventListener("click", ()=>{
+                let taxInfo = document.querySelectorAll(".tax-info");
+                
+                formInputs.forEach(function(input) {
+                    input.checked = formInput.checked;
+                });
+                for(info of taxInfo){
+                    if(info.style.display != "inline"){
+                        info.style.display = "inline"
+                    }else{
+                        info.style.display = "none"
+                    }
+                }
+            })
+        });
+    </script>
+
+
